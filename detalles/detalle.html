@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéDex — Detalle</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="pagina-detalle">
+
+  <!-- NAVEGACIÓN -->
+  <nav class="detalle-navegacion">
+    <button type="button" id="boton-volver" class="boton-volver">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Volver
+    </button>
+    <span id="navegacion-nombre" class="detalle-navegacion-nombre"></span>
+  </nav>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="detalle-contenido-principal">
+
+    <!-- Spinner -->
+    <div id="indicador-carga-detalle" class="indicador-carga" style="justify-content:center; padding:80px 0;" aria-live="polite">
+      <span class="ruleta-carga" aria-hidden="true"></span>
+      <span>Cargando Pokémon…</span>
+    </div>
+
+    <!-- Error -->
+    <div id="mensaje-error" class="sin-resultados" hidden role="alert">
+      <span class="icono-sin-resultados" aria-hidden="true">⚠️</span>
+      <p>No se pudo cargar la información de este Pokémon.</p>
+      <button type="button" id="boton-reintentar" class="boton-ver-todos">Volver al inicio</button>
+    </div>
+
+    <!-- Bloque superior: imagen + info básica -->
+    <div id="bloque-superior" class="detalle-bloque-superior" hidden>
+
+      <!-- Imagen -->
+      <div class="detalle-lado-imagen">
+        <div class="detalle-imagen-contenedor">
+          <img id="imagen-principal" class="detalle-imagen-principal" src="" alt="" />
+        </div>
+
+        <!-- Miniaturas normal / shiny -->
+        <div class="detalle-miniaturas">
+          <div id="miniatura-normal" class="detalle-miniatura activa" role="button" tabindex="0" title="Normal">
+            <img id="sprite-normal" src="" alt="Sprite normal" />
+          </div>
+          <div id="miniatura-shiny" class="detalle-miniatura" role="button" tabindex="0" title="Shiny">
+            <img id="sprite-shiny" src="" alt="Sprite shiny" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="detalle-lado-info">
+        <span id="numero-pokemon" class="detalle-numero-pokemon"></span>
+        <h1 id="nombre-pokemon" class="detalle-nombre-pokemon"></h1>
+        <div id="tipos-pokemon" class="detalle-tipos-contenedor"></div>
+        <p id="descripcion-pokemon" class="detalle-descripcion-pokemon">Cargando descripción…</p>
+
+        <div class="detalle-medidas">
+          <div class="detalle-medida-item">
+            <span class="detalle-medida-label">Altura</span>
+            <span id="altura-pokemon" class="detalle-medida-valor">—</span>
+          </div>
+          <div class="detalle-medida-item">
+            <span class="detalle-medida-label">Peso</span>
+            <span id="peso-pokemon" class="detalle-medida-valor">—</span>
+          </div>
+          <div class="detalle-medida-item">
+            <span class="detalle-medida-label">Exp. base</span>
+            <span id="experiencia-pokemon" class="detalle-medida-valor">—</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- Bloques de datos inferiores -->
+    <div id="bloques-inferiores" class="detalle-bloques-inferiores" hidden>
+
+      <div class="detalle-bloque-dato">
+        <h2 class="detalle-titulo-bloque">Estadísticas</h2>
+        <!-- JS inyecta .estadistica-fila por cada stat -->
+        <div id="lista-estadisticas"></div>
+      </div>
+
+      <div class="detalle-bloque-dato">
+        <h2 class="detalle-titulo-bloque">Habilidades</h2>
+        <!-- JS inyecta .habilidad-item por cada ability -->
+        <div id="lista-habilidades" class="habilidades-lista"></div>
+      </div>
+
+      <div class="detalle-bloque-dato">
+        <h2 class="detalle-titulo-bloque">Tipos y debilidades</h2>
+        <div class="tipos-debilidades-grid">
+          <div>
+            <span class="tipos-grupo-label">Tipo</span>
+            <div id="insignias-tipos" class="tipos-insignias-grupo"></div>
+          </div>
+          <div>
+            <span class="tipos-grupo-label">Débil contra</span>
+            <div id="insignias-debilidades" class="tipos-insignias-grupo"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detalle-bloque-dato">
+        <h2 class="detalle-titulo-bloque">Datos generales</h2>
+        <!-- JS inyecta .datos-fila por cada dato -->
+        <div id="tabla-datos" class="datos-tabla"></div>
+      </div>
+
+    </div>
+
+
+    <!-- Evoluciones -->
+    <div id="bloque-evoluciones" class="detalle-bloque-evoluciones" hidden>
+      <h2 class="detalle-titulo-bloque">Cadena de evolución</h2>
+      <!-- JS inyecta .evolucion-item por cada etapa -->
+      <div id="cadena-evoluciones" class="evoluciones-cadena"></div>
+    </div>
+
+  </main>
+
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie-pagina">
+    <p>Datos de <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a> · Proyecto educativo</p>
+  </footer>
+
+  <script src="detalle.js"></script>
+</body>
+</html>
