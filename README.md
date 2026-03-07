@@ -30,6 +30,12 @@ Pokendex es una aplicación web que permite explorar y visualizar información d
 
 Proyecto creado por Hector.
 
+## Página publicada
+
+Puedes acceder a la Pokendex en línea a través de GitHub Pages:
+
+[Pokendex en GitHub Pages](https://h3ctor95.github.io/pokendex/index.html)
+
 ## API utilizada
 
 Este proyecto utiliza la API pública de PokéAPI (https://pokeapi.co/) para obtener información de los Pokémon.
