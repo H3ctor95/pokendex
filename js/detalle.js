@@ -250,8 +250,8 @@ async function cargar() {
 }
 
 /*  Eventos  */
-$('boton-volver').addEventListener('click', () => { window.location.href = 'index.html'; });
-$('boton-reintentar').addEventListener('click', () => { window.location.href = 'index.html'; });
+$('boton-volver').addEventListener('click', () => { window.location.href = '../index.html'; });
+$('boton-reintentar').addEventListener('click', () => { window.location.href = '../index.html'; });
 
 /*  Arrancar  */
 cargar();

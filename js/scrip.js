@@ -52,7 +52,7 @@ function crearTarjeta(p) {
     <div class="tarjeta-tipos">${tipos}</div>
   `;
 
-  const irADetalle = () => { window.location.href = `/detalles/detalle.html?id=${p.id}`; };
+  const irADetalle = () => { window.location.href = `detalles/detalle.html?id=${p.id}`; };
   tarjeta.addEventListener('click', irADetalle);
   tarjeta.addEventListener('keydown', e => { if (e.key === 'Enter') irADetalle(); });
   return tarjeta;
