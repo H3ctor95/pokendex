@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéDex</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado-sitio">
+
+    <div class="encabezado-logo">
+      <span class="logo-poke">Poké</span><span class="logo-dex">Dex</span>
+    </div>
+
+    <p class="encabezado-subtitulo">Explora el mundo Pokémon. Busca, descubre y conoce a tus favoritos.</p>
+    <p class="encabezado-descripcion">Escribe un nombre o número en el buscador para comenzar tu aventura.</p>
+
+    <!-- Buscador -->
+    <div class="contenedor-buscador" role="search">
+      <label for="entrada-busqueda" class="etiqueta-oculta">Buscar Pokémon</label>
+
+      <div class="barra-busqueda">
+        <span class="icono-lupa" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+
+        <input type="search" id="entrada-busqueda" name="busqueda" class="campo-busqueda"
+          placeholder="Nombre o número… ej: pikachu, 25" autocomplete="off" spellcheck="false" />
+
+        <button type="button" id="boton-buscar" class="boton-buscar">Buscar</button>
+
+        <button type="button" id="boton-limpiar" class="boton-limpiar" aria-label="Limpiar búsqueda" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p id="mensaje-busqueda" class="mensaje-busqueda" role="status" aria-live="polite"></p>
+    </div>
+
+  </header>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenido-principal">
+
+    <!-- Barra de controles -->
+    <div class="barra-controles">
+      <div class="barra-controles-interior">
+        <p id="contador-resultados" class="contador-resultados">
+          Mostrando <strong id="numero-resultados">0</strong> Pokémon
+        </p>
+        <div id="indicador-carga" class="indicador-carga" aria-live="polite" hidden>
+          <span class="ruleta-carga" aria-hidden="true"></span>
+          <span>Cargando…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sin resultados -->
+    <div id="sin-resultados" class="sin-resultados" hidden role="alert">
+      <span class="icono-sin-resultados" aria-hidden="true">😵</span>
+      <p>No se encontró ningún Pokémon con ese nombre o número.</p>
+      <button type="button" id="boton-ver-todos" class="boton-ver-todos">Ver todos</button>
+    </div>
+    <div id="matriz-pokemon" class="matriz-pokemon" role="list"></div>
+
+    <!-- Cargar más -->
+    <div class="contenedor-cargar-mas">
+      <button type="button" id="boton-cargar-mas" class="boton-cargar-mas" hidden>Cargar más Pokémon</button>
+    </div>
+
+  </main>
+
+
+  <footer class="pie-pagina">
+    <p>Datos de <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a> · Proyecto educativo</p>
+  </footer>
+
+  <script src="/js/scrip.js"></script>
+</body>
+</html>
